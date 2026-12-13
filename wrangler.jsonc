@@ -1,0 +1,16 @@
+// Cloudflare Worker that serves https://rskassociates.lk/
+// The site is static: before each deploy, the build step copies only the site
+// files into dist/, and the Worker serves that folder.
+// Deploy: `npx wrangler deploy`, or connect this repo under
+// Workers & Pages → rsk-website → Settings → Build so every push to main deploys.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rsk-website",
+  "compatibility_date": "2026-11-14",
+  "build": {
+    "command": "rm -rf dist && mkdir dist && cp -R index.html styles.css script.js img dist/ && find dist -name .DS_Store -delete"
+  },
+  "assets": {
+    "directory": "./dist"
+  }
+}
