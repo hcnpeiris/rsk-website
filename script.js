@@ -37,24 +37,66 @@
       if (el) spy.observe(el);
     });
 
-    // Reveal cards as they scroll into view
+    // Reveal sections and cards as they scroll into view
     var reveal = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          reveal.unobserve(entry.target);
+          var el = entry.target;
+          el.classList.add("in");
+          reveal.unobserve(el);
+          // Drop the stagger delay once shown, so hover effects respond instantly
+          setTimeout(function () { el.style.transitionDelay = ""; }, 1400);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll("[data-reveal]").forEach(function (el) { reveal.observe(el); });
     document.querySelectorAll("[data-reveal-group]").forEach(function (group) {
       Array.prototype.forEach.call(group.children, function (child, i) {
-        child.style.transitionDelay = Math.min(i * 60, 360) + "ms";
+        child.style.transitionDelay = Math.min(i * 90, 450) + "ms";
         reveal.observe(child);
       });
     });
+
+    // Count the stats up to their real values (the page already shows the final numbers without JS)
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var counters = document.querySelectorAll("[data-count]");
+    if (!reduceMotion) {
+      var countObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          countObs.unobserve(entry.target);
+          var node = entry.target.firstChild; // the number's text node; the "+" span is left alone
+          var target = parseInt(node.nodeValue, 10);
+          if (!target) return;
+          var start = null, duration = 1600, delay = 700;
+          node.nodeValue = "0";
+          function step(t) {
+            if (start === null) start = t + delay;
+            var p = Math.max(0, Math.min(1, (t - start) / duration));
+            var eased = 1 - Math.pow(1 - p, 4);
+            node.nodeValue = String(Math.round(eased * target));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.4 });
+      counters.forEach(function (el) { countObs.observe(el); });
+    }
   } else {
-    document.querySelectorAll("[data-reveal-group] > *").forEach(function (el) { el.classList.add("in"); });
+    document.querySelectorAll("[data-reveal], [data-reveal-group] > *").forEach(function (el) { el.classList.add("in"); });
   }
+
+  // Header tightens after the first bit of scrolling
+  var header = document.querySelector(".site-header");
+  var ticking = false;
+  function onScroll() {
+    header.classList.toggle("scrolled", window.scrollY > 24);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
 
   // Contact form: opens the visitor's email app with the message filled in.
   // To send from the site itself, replace this with a fetch() to a form service or your own server.

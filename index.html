@@ -88,7 +88,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261214">
+  <link rel="stylesheet" href="styles.css?v=20261214b">
 </head>
 
 <body>
@@ -116,9 +116,9 @@
 
     <section class="hero">
       <svg class="hero-arcs" aria-hidden="true" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
-        <path d="M-40 520C300 260 760 80 1200 120C1330 132 1400 170 1460 230" fill="none" stroke="#E3B04B"
+        <path pathLength="1" d="M-40 520C300 260 760 80 1200 120C1330 132 1400 170 1460 230" fill="none" stroke="#E3B04B"
           stroke-width="2" opacity=".55" />
-        <path d="M200 700C640 360 1000 220 1500 330" fill="none" stroke="#E3B04B" stroke-width="1" opacity=".3" />
+        <path pathLength="1" d="M200 700C640 360 1000 220 1500 330" fill="none" stroke="#E3B04B" stroke-width="1" opacity=".3" />
       </svg>
       <div class="wrap hero-row">
         <div class="hero-copy">
@@ -153,18 +153,18 @@
       <div class="wrap">
         <ul class="exp-row">
           <li class="exp-item">
-            <p class="exp-num">25<span>+</span></p>
+            <p class="exp-num" data-count>25<span>+</span></p>
             <p class="exp-title">Years leading the firm</p>
             <p class="exp-desc">Our Managing Partner and our Partner for Financial Services each bring over 25 years
               of experience.</p>
           </li>
           <li class="exp-item">
-            <p class="exp-num">5</p>
+            <p class="exp-num" data-count>5</p>
             <p class="exp-title">Partners</p>
             <p class="exp-desc">Specialists in tax, HR, assurance, corporate finance and business management.</p>
           </li>
           <li class="exp-item">
-            <p class="exp-num">6</p>
+            <p class="exp-num" data-count>6</p>
             <p class="exp-title">Practice areas</p>
             <p class="exp-desc">Finance · Audit · Tax · HR · Legal · Advisory, under one roof.</p>
           </li>
@@ -174,7 +174,7 @@
 
     <section class="section section-white" id="about">
       <div class="wrap stack-lg">
-        <div class="split">
+        <div class="split" data-reveal>
           <div>
             <p class="eyebrow">About RSK Associates</p>
             <h2>Integrated Professional Services for Sustainable Growth</h2>
@@ -183,14 +183,14 @@
             experience with practical business solutions to help our clients achieve their goals.</p>
         </div>
 
-        <ul class="values">
+        <ul class="values" data-reveal-group>
           <li>Expertise</li>
           <li>Integrity</li>
           <li>Partnership</li>
           <li>Excellence</li>
         </ul>
 
-        <div class="vm">
+        <div class="vm" data-reveal-group>
           <article class="vm-card vm-dark">
             <p class="eyebrow eyebrow-light">Our Vision</p>
             <p>To be a trusted and respected professional services firm, recognised for delivering excellence and
@@ -207,7 +207,7 @@
 
     <section class="section" id="services">
       <div class="wrap stack-lg">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">Our Professional Services</p>
           <h2>Comprehensive Solutions for Your Business</h2>
           <p class="lead-dark">Tailored solutions with lasting impact, across nine practice areas.</p>
@@ -289,14 +289,14 @@
 
     <section class="section section-navy" id="solutions">
       <div class="wrap solutions">
-        <div class="solutions-copy">
+        <div class="solutions-copy" data-reveal>
           <p class="eyebrow eyebrow-light">Integrated Business Support Solutions</p>
           <h2 class="on-dark">Your Complete Outsourced Professional Partner</h2>
           <p class="lead">Run your finance, tax, HR, payroll, audit, management and systems functions through one team,
             without building each department in-house.</p>
           <a class="btn btn-gold" href="#contact">Discuss your needs</a>
         </div>
-        <dl class="dept-list">
+        <dl class="dept-list" data-reveal-group>
           <div>
             <dt>Finance Department</dt>
             <dd>Accounting &amp; financial management</dd>
@@ -331,7 +331,7 @@
 
     <section class="section section-white" id="leadership">
       <div class="wrap stack-lg">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">Our Leadership Team</p>
           <h2>A Team of Experienced Professionals</h2>
         </div>
@@ -400,7 +400,7 @@
 
     <section class="section" id="why">
       <div class="wrap why-layout">
-        <div class="why-intro">
+        <div class="why-intro" data-reveal>
           <p class="eyebrow">Why Choose RSK Associates?</p>
           <h2>Your Success is Our Priority</h2>
           <p class="lead-dark">What you can expect when you work with RSK Associates.</p>
@@ -479,7 +479,7 @@
 
     <section class="section section-navy" id="contact">
       <div class="wrap contact">
-        <div class="contact-copy">
+        <div class="contact-copy" data-reveal>
           <p class="eyebrow eyebrow-light">Contact Us</p>
           <h2 class="on-dark">Let's Build Your Business Together</h2>
           <p class="lead">We would be pleased to hear from you. Our team is ready to support your business needs.</p>
@@ -518,12 +518,17 @@
               <a href="https://wa.me/94774028488" target="_blank" rel="noopener noreferrer"
                 aria-label="Chat with RSK Associates on WhatsApp">+94 77 402 8488</a>
             </li>
-            <li><span>Email</span><a href="mailto:info@rskassociates.lk">info@rskassociates.lk</a></li>
+            <li><span>Email</span>
+              <div class="contact-emails">
+                <a href="mailto:info@rskassociates.lk">info@rskassociates.lk</a>
+                <a href="mailto:shenal@rskassociates.lk">shenal@rskassociates.lk</a>
+              </div>
+            </li>
             <li><span>Website</span><a href="https://www.rskassociates.lk">www.rskassociates.lk</a></li>
           </ul>
         </div>
 
-        <form class="contact-form" id="contactForm" novalidate>
+        <form class="contact-form" id="contactForm" novalidate data-reveal>
           <h3>Send us a message</h3>
           <label for="name">Your name</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
@@ -562,7 +567,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261214"></script>
+  <script src="script.js?v=20261214b"></script>
 </body>
 
 </html>
