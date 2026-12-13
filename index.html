@@ -88,7 +88,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261213b">
+  <link rel="stylesheet" href="styles.css?v=20261214">
 </head>
 
 <body>
@@ -96,9 +96,7 @@
   <header class="site-header" id="top">
     <div class="wrap header-row">
       <a class="logo" href="#top" aria-label="RSK Associates home">
-        <img src="img/logo.jpeg" alt="RSK Associates" width="940"
-          height="337"
-          style="height:56px; width:auto; display:block; background:#fff; padding:4px 10px; border-radius:6px;">
+        <img class="logo-img" src="img/logo.jpeg" alt="RSK Associates" width="940" height="337">
       </a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -136,7 +134,7 @@
         </div>
         <aside class="hero-panel" aria-label="Practice areas">
           <p class="eyebrow eyebrow-light">What we do</p>
-          <ul>
+          <ul class="practice-list">
             <li><a href="#services">Business Setup &amp; Corporate Services</a></li>
             <li><a href="#services">Accounting &amp; Financial Reporting</a></li>
             <li><a href="#services">Tax Advisory &amp; Compliance</a></li>
@@ -339,57 +337,62 @@
         </div>
         <div class="team" data-reveal-group>
           <article class="person">
-            <img src="img/rumold.jpeg" alt="Portrait of Rumold Fernando, Managing Partner" width="400" height="400"
-              loading="lazy" decoding="async"
-              style="width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1; border-radius: 6%; object-fit: cover; object-position: center; display: block;" />
+            <img class="person-photo" src="img/rumold.jpeg" alt="Portrait of Rumold Fernando, Managing Partner" width="400" height="400"
+              loading="lazy" decoding="async" />
+            <div class="person-body">
             <h3>Rumold Fernando</h3>
             <p class="role">Managing Partner</p>
             <p>Over 25 years of corporate leadership experience, including serving as CEO of a group of companies and
               holding senior management positions in multinational organisations. Specialised in corporate strategy,
               business establishment, financial management, ERP implementation, HR and labour law consultancy.</p>
+          </div>
           </article>
           <article class="person">
-            <img src="img/alex.jpeg"
+            <img class="person-photo" src="img/alex.jpeg"
               alt="Portrait of Alex Thirimanne, Partner – Financial Services &amp; Business Management" width="400"
-              height="400" loading="lazy" decoding="async"
-              style="width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1; border-radius: 6%; object-fit: cover; object-position: center; display: block;" />
+              height="400" loading="lazy" decoding="async" />
+            <div class="person-body">
             <h3>Alex Thirimanne</h3>
             <p class="role">Partner, Financial Services &amp; Business Management</p>
             <p>Over 25 years of financial management experience, including serving as Financial Controller in the
               hospitality industry. Experienced in financial planning, budgeting, forecasting, cost management, cash
               flow optimisation, management reporting and improving business performance.</p>
+          </div>
           </article>
           <article class="person">
-            <img src="img/ranjith.jpeg" alt="Portrait of Ranjith Rodrigo, Partner – Tax &amp; HR Advisory" width="400"
-              height="400" loading="lazy" decoding="async"
-              style="width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1; border-radius: 6%; object-fit: cover; object-position: center; display: block;" />
+            <img class="person-photo" src="img/ranjith.jpeg" alt="Portrait of Ranjith Rodrigo, Partner – Tax &amp; HR Advisory" width="400"
+              height="400" loading="lazy" decoding="async" />
+            <div class="person-body">
             <h3>Ranjith Rodrigo</h3>
             <p class="role">Partner, Tax &amp; HR Advisory</p>
             <p>Over 20 years of senior management experience in corporate finance and administration. Specialised in
               taxation, tax compliance, payroll management, human resources, employment administration and strengthening
               organisational processes.</p>
+          </div>
           </article>
           <article class="person">
-            <img src="img/dinuka.jpeg" alt="Portrait of Dinuke Hettige, Partner – Head of Assurance" width="400"
-              height="400" loading="lazy" decoding="async"
-              style="width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1; border-radius: 6%; object-fit: cover; object-position: center; display: block;" />
+            <img class="person-photo" src="img/dinuka.jpeg" alt="Portrait of Dinuke Hettige, Partner – Head of Assurance" width="400"
+              height="400" loading="lazy" decoding="async" />
+            <div class="person-body">
             <h3>Dinuke Hettige</h3>
             <p class="role">Partner, Head of Assurance</p>
             <p>Over 15 years of managerial experience, including serving as Senior Manager at Ernst &amp; Young (EY) Sri
               Lanka and Director of Operations in the manufacturing sector. Experienced in audit, assurance, financial
               reporting, internal controls, operational management and corporate governance.</p>
+          </div>
           </article>
           <article class="person">
-            <img src="img/shenal.jpeg"
+            <img class="person-photo" src="img/shenal.jpeg"
               alt="Portrait of Shenal Fernando, Partner – Business Advisory &amp; Corporate Finance" width="400"
-              height="400" loading="lazy" decoding="async"
-              style="width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1; border-radius: 6%; object-fit: cover; object-position: center; display: block;" />
+              height="400" loading="lazy" decoding="async" />
+            <div class="person-body">
             <h3>Shenal Fernando</h3>
             <p class="role">Partner, Business Advisory &amp; Corporate Finance</p>
             <p>Over 10 years of professional experience at Ernst &amp; Young (EY), where he served as Audit Manager
               across multiple industries. Subsequently served as Group Finance Manager – Tax &amp; Audit Compliance at a
               multinational BOI group, specialising in corporate taxation, financial governance, audit compliance, risk
               management and business advisory.</p>
+          </div>
           </article>
         </div>
       </div>
@@ -494,7 +497,7 @@
 
           <ul class="contact-list">
             <li>
-              <span title="Phone" style="display:inline-flex; align-items:center;">
+              <span class="contact-icon" title="Phone">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22" height="22"
                   role="img" aria-label="Phone">
                   <path fill-rule="evenodd"
@@ -505,7 +508,7 @@
               <a href="tel:+94774028488">+94 77 402 8488</a>
             </li>
             <li>
-              <span title="WhatsApp" style="display:inline-flex; align-items:center;">
+              <span class="contact-icon" title="WhatsApp">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22" height="22"
                   role="img" aria-label="WhatsApp">
                   <path
@@ -552,15 +555,14 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <div class="logo logo-small">
-        <img src="img/logo.jpeg" alt="RSK Associates" width="940" height="337" loading="lazy"
-          style="height:48px; width:auto; display:block; background:#fff; padding:4px 10px; border-radius:6px;">
+        <img class="logo-img" src="img/logo.jpeg" alt="RSK Associates" width="940" height="337" loading="lazy">
       </div>
       <p class="footer-tag">Professional · Reliable · Results Driven</p>
       <p class="footer-copy">© <span id="year">2026</span> RSK Associates. Finance, Tax &amp; Advisory.</p>
     </div>
   </footer>
 
-  <script src="script.js?v=20261213b"></script>
+  <script src="script.js?v=20261214"></script>
 </body>
 
 </html>
